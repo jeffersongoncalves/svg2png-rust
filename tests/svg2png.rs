@@ -59,6 +59,49 @@ fn explicit_output_and_size() {
     assert_eq!(png_size(&png), (50, 100));
 }
 
+/// Sizes checked against svg2png-cli 0.1.1 (resvg-py 0.5.0).
+#[test]
+fn viewbox_sizes_match_python() {
+    let dir = tmp("viewbox");
+    let png = dir.join("out.png");
+    let cases: &[(&str, &[&str], (u32, u32))] = &[
+        // viewBox only: size comes from the viewBox; rounding goes up
+        (r#"viewBox="0 0 300 100""#, &[], (300, 100)),
+        (r#"viewBox="0 0 300 100""#, &["--width", "100"], (100, 34)),
+        (r#"viewBox="0 0 300 100""#, &["--height", "50"], (150, 50)),
+        (
+            r#"viewBox="0 0 300 100""#,
+            &["--width", "50", "--height", "300"],
+            (50, 17),
+        ),
+        // width attr only: height follows the viewBox ratio
+        (r#"width="120" viewBox="0 0 300 100""#, &[], (120, 40)),
+        // attrs win over a viewBox of a different ratio
+        (
+            r#"width="200" height="100" viewBox="0 0 50 50""#,
+            &[],
+            (200, 100),
+        ),
+        (
+            r#"width="200" height="100" viewBox="0 0 50 50""#,
+            &["--width", "100", "--height", "100"],
+            (100, 50),
+        ),
+    ];
+    for (i, (attrs, args, expected)) in cases.iter().enumerate() {
+        let svg = dir.join(format!("v{i}.svg"));
+        std::fs::write(
+            &svg,
+            format!(r#"<svg xmlns="http://www.w3.org/2000/svg" {attrs}><rect width="300" height="100" fill="red"/></svg>"#),
+        )
+        .unwrap();
+        let mut all = vec![svg.to_str().unwrap(), png.to_str().unwrap()];
+        all.extend_from_slice(args);
+        assert!(svg2png(&all).status.success(), "{attrs} {args:?}");
+        assert_eq!(png_size(&png), *expected, "{attrs} {args:?}");
+    }
+}
+
 #[test]
 fn missing_file_fails() {
     let out = svg2png(&["does-not-exist.svg"]);
