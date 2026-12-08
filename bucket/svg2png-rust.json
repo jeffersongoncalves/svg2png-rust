@@ -1,0 +1,32 @@
+{
+  "version": "0.0.0",
+  "description": "Convert SVG to PNG from the command line: one native svg2png.exe built on resvg.",
+  "homepage": "https://github.com/jeffersongoncalves/svg2png-rust",
+  "license": "MIT",
+  "notes": "Installs as `svg2png`. Run `pip uninstall svg2png-cli` first if you have the Python version.",
+  "architecture": {
+    "64bit": {
+      "url": "",
+      "hash": ""
+    },
+    "arm64": {
+      "url": "",
+      "hash": ""
+    }
+  },
+  "bin": "svg2png.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/jeffersongoncalves/svg2png-rust/releases/download/$version/svg2png-rust-$version-x86_64-pc-windows-msvc.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/jeffersongoncalves/svg2png-rust/releases/download/$version/svg2png-rust-$version-aarch64-pc-windows-msvc.zip"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[package]
+name = "svg2png-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Convert SVG to PNG from the command line: one native svg2png binary built on resvg, no Cairo, Inkscape or Python."
+license = "MIT"
+repository = "https://github.com/jeffersongoncalves/svg2png-rust"
+readme = "README.md"
+keywords = ["svg", "png", "cli", "convert", "resvg"]
+categories = ["command-line-utilities", "multimedia::images"]
+exclude = ["/banners", "/bucket", "/.github"]
+
+[[bin]]
+name = "svg2png"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+resvg = "0.51"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
