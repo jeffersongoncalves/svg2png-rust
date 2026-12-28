@@ -1,17 +1,17 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert SVG to PNG from the command line: one native svg2png.exe built on resvg.",
   "homepage": "https://github.com/jeffersongoncalves/svg2png-rust",
   "license": "MIT",
   "notes": "Installs as `svg2png`. Run `pip uninstall svg2png-cli` first if you have the Python version.",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/jeffersongoncalves/svg2png-rust/releases/download/0.1.0/svg2png-rust-0.1.0-x86_64-pc-windows-msvc.zip",
-      "hash": "b7e895387d06349f5a56deaf0677f72c256179eadcbf286a65d1fdded4511a12"
+      "url": "https://github.com/jeffersongoncalves/svg2png-rust/releases/download/0.1.1/svg2png-rust-0.1.1-x86_64-pc-windows-msvc.zip",
+      "hash": "1880833f67bd41686eecbea171505946c2942d9f85e0b3840e17a0e324c3ea48"
     },
     "arm64": {
-      "url": "https://github.com/jeffersongoncalves/svg2png-rust/releases/download/0.1.0/svg2png-rust-0.1.0-aarch64-pc-windows-msvc.zip",
-      "hash": "c8910cc35ae3d731a9052267df5283c4aaec631c78d0978a24e1ed37613de3ce"
+      "url": "https://github.com/jeffersongoncalves/svg2png-rust/releases/download/0.1.1/svg2png-rust-0.1.1-aarch64-pc-windows-msvc.zip",
+      "hash": "6283da81ecae287a065b417e1111347f12bdbe9ecb2970d617dd2008b3dac128"
     }
   },
   "bin": "svg2png.exe",
