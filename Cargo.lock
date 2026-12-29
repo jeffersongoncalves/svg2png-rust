@@ -354,6 +354,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
+name = "jeffersongoncalves-svg2png-rust"
+version = "0.1.2"
+dependencies = [
+ "clap",
+ "resvg",
+]
+
+[[package]]
 name = "kurbo"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -604,14 +612,6 @@ name = "strsim"
 version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
-
-[[package]]
-name = "svg2png-rust"
-version = "0.1.1"
-dependencies = [
- "clap",
- "resvg",
-]
 
 [[package]]
 name = "svgtypes"
