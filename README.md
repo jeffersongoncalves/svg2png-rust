@@ -29,7 +29,7 @@ winget install JeffersonGoncalves.Svg2pngRust
 **Cargo**
 
 ```console
-cargo install svg2png-rust
+cargo install jeffersongoncalves-svg2png-rust
 ```
 
 **Download**: grab the archive for your machine from [Releases](https://github.com/jeffersongoncalves/svg2png-rust/releases) (`x86_64-pc-windows-msvc` for most PCs, `aarch64-pc-windows-msvc` for ARM) and put `svg2png.exe` in a folder on your `PATH`. Linux (static musl) and macOS builds are there too.
